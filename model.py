@@ -31,3 +31,10 @@ X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
 
+from sklearn.tree import DecisionTreeRegressor
+
+model = DecisionTreeRegressor()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print("Decision Tree Accuracy:", r2_score(y_test, y_pred))
